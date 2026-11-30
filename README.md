@@ -18,6 +18,13 @@
 
 這是生活紀錄工具，不是醫療建議。
 
+## 網址
+
+- 公開網站（GitHub Pages）：https://tommy0813.github.io/-/
+  第一次需要在 repo 的 Settings → Pages 把 Source 設成「Deploy from a branch」，分支選 `claude/clever-allen-yqnsxa`、資料夾 `/ (root)`。
+  手機用瀏覽器的「加入主畫面」就能像 App 一樣使用，沒網路時也打得開。資料存在該瀏覽器，換裝置用「我的 → 匯出／匯入備份」。
+- Claude Artifact 版：在 claude.ai 登入後開啟，資料存在自己的 Claude 帳號並跨裝置同步。
+
 ## 開發
 
-原始碼在 `src/`，執行 `./build.sh` 會組成單一檔案 `index.html`。在 Claude 中開啟時資料存在使用者自己的帳號（只有本人讀得到）；直接用瀏覽器開啟檔案時改存在 localStorage。
+原始碼在 `src/`，執行 `./build.sh` 會產生兩個版本：`index.html`（GitHub Pages 用的完整網頁，搭配 `manifest.webmanifest`、`sw.js`、`icons/`）與 `dist/artifact.html`（Claude Artifact 用）。

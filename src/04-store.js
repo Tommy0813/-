@@ -13,7 +13,7 @@ function setSync(state, msg) {
   const el = $('#sync'); if (!el) return;
   const txt = {saving: '儲存中…', ok: '已存到雲端', local: '存在這台裝置', error: msg || '還沒存好', slow: '雲端連線較慢'}[state] || '';
   el.textContent = txt;
-  el.title = state === 'local' ? '目前紀錄存在這個瀏覽器。在 Claude 中登入開啟，就會存到你的帳號。' : '';
+  el.title = state === 'local' ? '紀錄存在這個瀏覽器。換手機或電腦時，用「我的」裡的匯出／匯入備份搬資料。' : '';
 }
 function readLocal() {
   try { const raw = localStorage.getItem(LS_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
@@ -34,6 +34,7 @@ function startLocal(reason) {
   if (!Object.keys(S.days).length) S.days = saved.days || {};
   S.loaded = true;
   setSync('local');
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) { /* 不支援就算了 */ }
   if (reason) toast(reason);
   ready();
 }

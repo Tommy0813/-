@@ -1,0 +1,16 @@
+{
+  "name": "柴柴健康手帳",
+  "short_name": "柴柴手帳",
+  "description": "記錄體重、身體數據與每日飲食，算出熱量與蛋白質需求。",
+  "lang": "zh-Hant-TW",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF9F1",
+  "theme_color": "#EC7A2E",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

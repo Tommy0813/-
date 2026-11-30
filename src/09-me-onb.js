@@ -27,7 +27,8 @@ function resultHTML(p) {
 function renderMe(v) {
   const p = S.profile;
   const pf = (key, label, unit, ph) => `<label class="field"><span>${label}</span><div class="unit"><input data-pf="${key}" inputmode="decimal" autocomplete="off" value="${p[key] > 0 ? p[key] : ''}" placeholder="${ph || ''}"><em>${unit}</em></div></label>`;
-  const store = S.mode === 'cloud' ? '紀錄存在你的 Claude 帳號，只有你自己看得到，換手機或電腦打開同一個網址都會同步。' : '紀錄目前存在這個瀏覽器。清除瀏覽器資料會不見，建議定期匯出備份。';
+  const store = S.mode === 'cloud' ? '紀錄存在你的 Claude 帳號，只有你自己看得到，換手機或電腦打開同一個網址都會同步。'
+    : '紀錄存在這個瀏覽器，只有這台裝置看得到。清除瀏覽器資料會不見，建議定期匯出備份；換裝置時用「匯入備份」搬過去。' + (window.claude ? '' : '手機用瀏覽器選單的「加入主畫面」，就能像 App 一樣從桌面打開。');
   v.innerHTML = `<h1 class="vtitle">我的設定</h1>
 <p class="vsub">改完立即生效，所有目標會跟著重新計算。</p>
 <div class="body-grid">
